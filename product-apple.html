@@ -41,6 +41,8 @@
           Keeps the doctor away (unless you throw it at them).
         </div>
         <div class="button-container">
+          <label for="qty">Quantity:</label>
+          <input id="qty" type="number" min="1" value="1" aria-label="Quantity for Apple" />
           <button
             id="addToBasket"
             class="cart-action-btn"
@@ -63,7 +65,8 @@
     <script src="shop.js"></script>
     <script>
       document.getElementById("addToBasket").onclick = function () {
-        addToBasket("apple");
+        const qty = Number(document.getElementById("qty").value) || 1;
+        addToBasket({ id: "apple", qty });
       };
     </script>
   </body>

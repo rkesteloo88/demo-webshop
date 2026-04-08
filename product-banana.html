@@ -41,6 +41,8 @@
           Nature's energy bar. Also, monkeys approve!
         </div>
         <div class="button-container">
+          <label for="qty">Quantity:</label>
+          <input id="qty" type="number" min="1" value="1" aria-label="Quantity for Banana" />
           <button
             id="addToBasket"
             class="cart-action-btn"
@@ -63,7 +65,8 @@
     <script src="shop.js"></script>
     <script>
       document.getElementById("addToBasket").onclick = function () {
-        addToBasket("banana");
+        const qty = Number(document.getElementById("qty").value) || 1;
+        addToBasket({ id: "banana", qty });
       };
     </script>
   </body>
